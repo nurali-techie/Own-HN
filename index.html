@@ -130,10 +130,13 @@ const PRESETS = [
   { id: "300", label: "300+", min: 300, max: 399, techOnly: true, third: true },
   { id: "400", label: "400+", min: 400, max: 499, techOnly: true },
   { id: "500", label: "500+", min: 500, max: null, techOnly: true },
-  // AI buttons don't overlap: 20-49, 50-99, 100+; a story moves up as it gains points.
+  // AI buttons don't overlap: 20-49, 50-99, 100-199, 200-499, 500+; a story moves up as it gains points.
+  // Bands sized from Dec 2026 editions: about 3-8 cards a day each.
   { id: "ai20", label: "AI 20+", min: 20, max: 49, ai: true },
   { id: "ai50", label: "AI 50+", min: 50, max: 99, ai: true },
-  { id: "ai100", label: "AI 100+", min: 100, max: null, ai: true },
+  { id: "ai100", label: "AI 100+", min: 100, max: 199, ai: true },
+  { id: "ai200", label: "AI 200+", min: 200, max: 499, ai: true },
+  { id: "ai500", label: "AI 500+", min: 500, max: null, ai: true },
   { id: "eyes", label: "watch", min: 1, max: null, competitors: true, hours: 7 * 24 },
   // AI/LLM security stories first; other security stories collapsed below (see isSecurity, isAI).
   { id: "security", label: "security", min: 20, max: null, security: true },
@@ -231,7 +234,7 @@ function updateCounts() {
 // button's stories once; they are saved on the device and reused all day, so no new stories
 // appear until the next edition. Each edition covers stories posted up to LAG_HOURS before
 // 7 AM, so every story has had time to collect points, and each story lands in exactly one edition.
-const SESSION_KEY = "own-hn-session-v2"; // bump when what a button loads changes
+const SESSION_KEY = "own-hn-session-v3"; // bump when what a button loads changes
 const EDITION_HOUR_IST = 7;
 const LAG_HOURS = 6;
 const IST_OFFSET = 5.5 * 3600 * 1000; // IST is UTC+5:30 all year

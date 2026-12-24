@@ -26,7 +26,7 @@ A personal Hacker News reader for iPhone: one `index.html`, served by GitHub Pag
 - Sorted by points, highest first; unread stories first, read ones last.
 - 100+ to 500+ show tech stories only; non-tech ones are collapsed at the end.
 - Stories move between 100+ to 500+ as points grow; read marks go with them.
-- AI 20+ holds 20-49 points, AI 50+ holds 50-99, AI 100+ holds 100+; a story moves up as it gains points.
+- AI 20+ holds 20-49 points, AI 50+ 50-99, AI 100+ 100-199, AI 200+ 200-499, AI 500+ 500+; a story moves up as it gains points.
 - An AI story has an AI term in its title or link: AI, LLM, GPT, Claude, OpenAI, Anthropic, Gemini, MCP, AI/coding agents, Llama, Qwen, inference, ...
 - The same link posted more than once shows once: the post with the most points.
 - Each story shows under one button only, by priority: watch, then security, then AI 20+ / 50+ / 100+, then 100+ to 500+.
