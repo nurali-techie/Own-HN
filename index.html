@@ -130,9 +130,8 @@ const PRESETS = [
   { id: "300", label: "300+", min: 300, max: 399, techOnly: true, third: true },
   { id: "400", label: "400+", min: 400, max: 499, techOnly: true },
   { id: "500", label: "500+", min: 500, max: null, techOnly: true },
-  // AI buttons don't overlap: 20-49, 50-99, 100-199, 200-499, 500+; a story moves up as it gains points.
-  // Bands sized from Dec 2026 editions: about 3-8 cards a day each.
-  { id: "ai20", label: "AI 20+", min: 20, max: 49, ai: true },
+  // AI buttons don't overlap: 50-99, 100-199, 200-499, 500+; a story moves up as it gains points.
+  // Bands sized from Dec 2026 editions: about 3-4 cards a day each; AI stories under 50 points aren't shown.
   { id: "ai50", label: "AI 50+", min: 50, max: 99, ai: true },
   { id: "ai100", label: "AI 100+", min: 100, max: 199, ai: true },
   { id: "ai200", label: "AI 200+", min: 200, max: 499, ai: true },
@@ -181,7 +180,7 @@ function storiesFor(p) {
     const all = dedupeByLink(session.results[p.id] || []).filter(free).sort((x, y) => y.points - x.points);
     return [...all.filter(isAI), ...all.filter((h) => !isAI(h)).slice(0, OTHER_SECURITY_MAX)];
   }
-  // AI 20+ / 50+ / 100+, and 100+ ... 500+, each share one pool, split by latest points.
+  // The AI buttons, and 100+ ... 500+, each share one pool, split by latest points.
   const pool = new Map();
   for (const b of PRESETS) if (groupOf(b) === groupOf(p)) for (const h of session.results[b.id] || []) pool.set(h.objectID, h);
   return dedupeByLink([...pool.values()]).filter((h) => free(h) && h.points >= p.min && (p.max === null || h.points <= p.max));
